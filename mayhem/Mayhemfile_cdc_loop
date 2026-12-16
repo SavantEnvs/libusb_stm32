@@ -1,0 +1,10 @@
+project: savantenvs/libusb_stm32
+target: cdc_loop
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/cdc_loop/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build/fuzz_cdc_loop
+    libfuzzer: true
+    timeout: 5

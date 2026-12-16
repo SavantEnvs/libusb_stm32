@@ -1,0 +1,10 @@
+project: savantenvs/libusb_stm32
+target: usbd_core
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/usbd_core/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build/fuzz_usbd_core
+    libfuzzer: true
+    timeout: 5
